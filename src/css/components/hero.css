@@ -157,16 +157,19 @@
   padding-bottom: 11rem; /* room for the lowest prints */
 }
 
+/* No z-index here on purpose: the prints share a stacking context with
+   the letter, so one that's been picked up (z-index set in
+   hero-photos.js) can land on top of it. */
 .hero__photos {
   --photo-scale: 1.05; /* resize every print at once */
   position: absolute;
   inset: 0;
-  z-index: 1;
   pointer-events: none;
 }
 
 .hero__photo {
   position: absolute;
+  z-index: 1; /* under the letter (z-index 2) until picked up */
   margin: 0;
   width: calc(var(--w, 13rem) * var(--photo-scale));
   aspect-ratio: 4 / 5;

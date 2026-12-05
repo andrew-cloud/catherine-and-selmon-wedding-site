@@ -1,9 +1,10 @@
 /**
  * Hero photos — lets guests pick up the scattered prints behind the
- * letter and move them around. Prints can go anywhere in the ivory
- * area under the dark band, across the full page width, and the one you grab comes to the top of the pile
- * (still under the letter card). Positions aren't saved; every visit
- * starts from the original scatter.
+ * letter and move them around. Prints can go anywhere in the ivory area
+ * under the dark band, across the full page width. The one you grab
+ * comes to the top of the pile, above the letter card, and stays there
+ * when dropped. Positions aren't saved; every visit starts from the
+ * original scatter.
  */
 (function () {
   var stage = document.querySelector(".hero__stage");
