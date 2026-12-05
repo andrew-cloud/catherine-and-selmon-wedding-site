@@ -37,6 +37,7 @@
   /* Inverted (dark) surface, used sparingly for contrast sections */
   --color-inverted-bg: #2a241d;
   --color-inverted-fg: #f8f4ec;
+  --color-hero-bg: #5a0001; /* deep oxblood masthead behind the names */
 
   /* --- Typography --- */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
@@ -51,6 +52,9 @@
      change the family name here and in base.njk's font link, and
      drop the hero date size to about clamp(1.3rem, 3vw, 1.8rem). */
   --font-script: "Nothing You Could Do", "Segoe Script", cursive;
+  /* Futura-style geometric capitals for the middle/last names under the
+     hero first names. Loaded from Google Fonts in base.njk. */
+  --font-label: "Jost", var(--font-sans);
 
   --font-size-xs: 0.8rem;
   --font-size-sm: 0.9rem;

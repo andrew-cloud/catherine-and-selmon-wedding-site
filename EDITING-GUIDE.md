@@ -8,7 +8,7 @@ No coding involved.
 ## What's in the editor
 
 - **Site Settings** — couple names, wedding date, contact email, Instagram link, menu links.
-- **Hero (Top Banner)** — both full names and the date (venue and location are optional and currently hidden).
+- **Hero (Top Banner)** — both full names, the date and the venue (location is optional and currently hidden).
 - **Letter to Guests (Top of Page)** — the letter on the card under your names, plus sign-off and signature.
 - **Details** — date, time, venue, address, and the short note underneath.
 - **Travel & Stay** — venue name and address (linked to Google Maps), the
