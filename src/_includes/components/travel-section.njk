@@ -1,0 +1,12 @@
+<section class="section" id="travel">
+  <div class="container">
+    <div class="section__header">
+      <h2>{{ travel.heading }}</h2>
+    </div>
+    <div class="travel-intro">
+      <p class="travel-intro__address"><a href="{{ travel.mapHref }}">{% if travel.venue %}<span class="travel-intro__venue">{{ travel.venue }}</span>{% endif %}{{ travel.address }}</a></p>
+      <p class="travel-intro__text">{{ travel.intro }}</p>
+      {% if travel.comingSoon %}<p class="travel-intro__soon">{{ travel.comingSoon }}</p>{% endif %}
+    </div>
+  </div>
+</section>

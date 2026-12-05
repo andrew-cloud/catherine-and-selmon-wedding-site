@@ -1,0 +1,18 @@
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section__header">
+      <h2>{{ faq.heading }}</h2>
+    </div>
+    <div class="faq-list">
+      {% for item in faq.items %}
+        <div class="faq-item">
+          <h3 class="faq-item__question">{{ item.question }}</h3>
+          <div class="faq-item__answer">
+            {% for para in item.answer.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    {% if faq.outro %}<p class="faq-outro">{{ faq.outro }}</p>{% endif %}
+  </div>
+</section>

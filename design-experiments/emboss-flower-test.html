@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Emboss flower test — neumorphic magnolia</title>
+<style>
+  :root {
+    --paper: #e9e1cd;
+    --paper-light: #f3ebd9;
+    --paper-dark: #d9cfb6;
+    --ink-light: rgba(255, 255, 255, 0.85);
+    --ink-dark: rgba(60, 48, 30, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #cfc4a9;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  .stage {
+    position: relative;
+    width: 380px;
+    height: 460px;
+  }
+
+  /* Stacked paper sheets peeking out behind the main card, like the
+     reference photo — pure decoration, no relation to the flower itself. */
+  .sheet {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: var(--paper-light);
+  }
+
+  .sheet--1 { transform: rotate(-6deg) translate(-10px, 6px); background: #efe6d2; }
+  .sheet--2 { transform: rotate(4deg) translate(8px, -4px); background: #e2d8bf; }
+
+  .card {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background:
+      radial-gradient(circle at 28% 18%, var(--paper-light), var(--paper) 55%, var(--paper-dark) 100%);
+    box-shadow:
+      0 24px 40px rgba(40, 32, 16, 0.22),
+      0 2px 6px rgba(40, 32, 16, 0.12);
+    overflow: hidden;
+  }
+
+  /* Fine paper grain — same css-only trick as the main site, no image asset. */
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(60, 48, 30, 0.08) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+    mix-blend-mode: multiply;
+    opacity: 0.5;
+  }
+
+  .card svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .caption {
+    position: absolute;
+    bottom: -44px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b6353;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="sheet sheet--1"></div>
+    <div class="sheet sheet--2"></div>
+    <div class="card">
+      <svg viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blind-embossed magnolia flower on paper, neumorphic style">
+        <defs>
+          <!-- Single tepal, base at (0,0), rounded tip pointing up (-y).
+               Reused via <use> with rotate/scale/translate to build the
+               bloom, buds, and leaf so there's one shape to tune. Rounded
+               tip (not pointed) reads more like a magnolia and less like
+               a generic almond leaf. -->
+          <path id="petal" d="M0,0 C-18,-22 -26,-50 -22,-78 C-19,-98 -10,-112 0,-116 C10,-112 19,-98 22,-78 C26,-50 18,-22 0,0 Z" />
+
+          <!-- Elongated, pointed leaf — a different silhouette from the
+               tepal so it doesn't read as a stray petal. -->
+          <path id="leaf" d="M0,0 C-14,-14 -20,-34 -16,-56 C-13,-72 -6,-84 0,-92 C6,-84 13,-72 16,-56 C20,-34 14,-14 0,0 Z" />
+
+          <!-- Neumorphic emboss, but shape-accurate (SVG filter follows the
+               path's alpha channel, unlike CSS box-shadow which only
+               follows a rectangle). Two soft offset shadows in opposite
+               directions — light catching the top-left edge, shadow
+               pooling bottom-right — read as a raised, blind-stamped
+               relief when the fill matches the paper color. Applied per
+               petal (not to the whole flower as one group) so overlapping
+               petals cast depth against each other, the way real
+               overlapping tepals do in the reference photo. Tightened
+               vs. the first pass so edges stay crisp instead of blurring
+               into a single soft mass. -->
+          <filter id="emboss" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="blurA" />
+            <feOffset in="blurA" dx="-1.4" dy="-1.4" result="offA" />
+            <feFlood flood-color="#ffffff" flood-opacity="0.85" result="colorA" />
+            <feComposite in="colorA" in2="offA" operator="in" result="highlight" />
+
+            <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="blurB" />
+            <feOffset in="blurB" dx="1.6" dy="1.8" result="offB" />
+            <feFlood flood-color="#231d10" flood-opacity="0.4" result="colorB" />
+            <feComposite in="colorB" in2="offB" operator="in" result="shadow" />
+
+            <feMerge>
+              <feMergeNode in="shadow" />
+              <feMergeNode in="highlight" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <!-- Groove — the inverse of emboss, for the center vein etched
+               into each petal/leaf: dark on the light-facing (top-left)
+               side, light on the far side, so it reads as pressed IN
+               rather than raised. -->
+          <filter id="groove" x="-200%" y="-60%" width="500%" height="220%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="blurA" />
+            <feOffset in="blurA" dx="-0.8" dy="-0.8" result="offA" />
+            <feFlood flood-color="#231d10" flood-opacity="0.3" result="colorA" />
+            <feComposite in="colorA" in2="offA" operator="in" result="shadow" />
+
+            <feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="blurB" />
+            <feOffset in="blurB" dx="0.8" dy="0.8" result="offB" />
+            <feFlood flood-color="#ffffff" flood-opacity="0.7" result="colorB" />
+            <feComposite in="colorB" in2="offB" operator="in" result="highlight" />
+
+            <feMerge>
+              <feMergeNode in="shadow" />
+              <feMergeNode in="highlight" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <g fill="#e6dcc4">
+          <!-- Stem — one continuous tapered path from just under the
+               bloom down to the bottom edge, so nothing floats
+               disconnected. Leaf and bud branches fork off it directly. -->
+          <g filter="url(#emboss)">
+            <path d="M158,258 C152,278 138,296 132,318 C128,334 130,352 124,368 C119,381 112,392 104,400"
+                  fill="none" stroke="#e6dcc4" stroke-width="5" stroke-linecap="round" />
+            <path d="M152,270 C186,240 222,192 244,150 C250,138 254,126 256,114"
+                  fill="none" stroke="#e6dcc4" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M148,282 C192,262 222,232 244,198 C254,182 262,168 268,154"
+                  fill="none" stroke="#e6dcc4" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M134,320 C122,326 110,326 100,320" fill="none" stroke="#e6dcc4" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- Leaf, forked off the lower stem -->
+          <use href="#leaf" filter="url(#emboss)" transform="translate(96,322) rotate(198) scale(1.25)" />
+          <line x1="0" y1="-8" x2="0" y2="-82" filter="url(#groove)" stroke="#e6dcc4" stroke-width="1.4" transform="translate(96,322) rotate(198) scale(1.25)" />
+
+          <!-- Main bloom -->
+          <g transform="translate(148,232) scale(1.08)">
+            <!-- back tepals -->
+            <use href="#petal" filter="url(#emboss)" transform="rotate(-68) scale(1.05)" />
+            <use href="#petal" filter="url(#emboss)" transform="rotate(-34) scale(1.2)" />
+            <use href="#petal" filter="url(#emboss)" transform="rotate(-4) scale(1.28)" />
+            <use href="#petal" filter="url(#emboss)" transform="rotate(27) scale(1.18)" />
+            <use href="#petal" filter="url(#emboss)" transform="rotate(56) scale(1.0)" />
+            <use href="#petal" filter="url(#emboss)" transform="rotate(82) scale(0.82)" />
+
+            <!-- front tepals, smaller and overlapping, each with a
+                 center vein etched in after the shape is embossed -->
+            <use href="#petal" filter="url(#emboss)" transform="rotate(-40) scale(0.8)" />
+            <line x1="0" y1="-10" x2="0" y2="-84" filter="url(#groove)" stroke="#e6dcc4" stroke-width="1.2" transform="rotate(-40) scale(0.8)" />
+
+            <use href="#petal" filter="url(#emboss)" transform="rotate(-13) scale(0.88)" />
+            <line x1="0" y1="-10" x2="0" y2="-92" filter="url(#groove)" stroke="#e6dcc4" stroke-width="1.2" transform="rotate(-13) scale(0.88)" />
+
+            <use href="#petal" filter="url(#emboss)" transform="rotate(15) scale(0.74)" />
+            <line x1="0" y1="-10" x2="0" y2="-78" filter="url(#groove)" stroke="#e6dcc4" stroke-width="1.2" transform="rotate(15) scale(0.74)" />
+
+            <use href="#petal" filter="url(#emboss)" transform="rotate(42) scale(0.62)" />
+
+            <!-- stamen cluster at the throat -->
+            <g filter="url(#emboss)">
+              <ellipse cx="-6" cy="-10" rx="3.5" ry="5.5" />
+              <ellipse cx="6" cy="-10" rx="3.5" ry="5.5" />
+              <ellipse cx="-8" cy="-21" rx="3" ry="5" />
+              <ellipse cx="8" cy="-21" rx="3" ry="5" />
+              <ellipse cx="0" cy="-25" rx="3" ry="5" />
+            </g>
+          </g>
+
+          <!-- Buds, drawn last (on top) so the main bloom's back tepals
+               never hide them, and pulled apart so both stay legible. -->
+          <g transform="translate(258,108) rotate(14) scale(0.44)">
+            <use href="#petal" filter="url(#emboss)" transform="rotate(-48)" />
+            <use href="#petal" filter="url(#emboss)" transform="rotate(-16) scale(1.05)" />
+            <use href="#petal" filter="url(#emboss)" transform="rotate(14) scale(1.05)" />
+            <use href="#petal" filter="url(#emboss)" transform="rotate(46)" />
+            <g filter="url(#emboss)">
+              <ellipse cx="0" cy="-14" rx="4" ry="6" />
+            </g>
+          </g>
+
+          <g transform="translate(286,158) rotate(-6) scale(0.3)">
+            <use href="#petal" filter="url(#emboss)" transform="rotate(-45)" />
+            <use href="#petal" filter="url(#emboss)" transform="rotate(-12) scale(1.05)" />
+            <use href="#petal" filter="url(#emboss)" transform="rotate(20) scale(1.05)" />
+            <use href="#petal" filter="url(#emboss)" transform="rotate(50)" />
+          </g>
+        </g>
+      </svg>
+    </div>
+    <p class="caption">Neumorphic emboss test — magnolia motif</p>
+  </div>
+</body>
+</html>

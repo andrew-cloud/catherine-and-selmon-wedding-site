@@ -1,0 +1,41 @@
+<section class="hero" id="welcome">
+  <div class="hero__band">
+    <div class="container">
+      {% set one = hero.partnerOne.split(" ") %}
+      {% set two = hero.partnerTwo.split(" ") %}
+      <h1 class="hero__names">
+        <span class="hero__person">
+          <span class="hero__first">{{ one[0] }}</span>
+          <span class="hero__rest">{{ one.slice(1).join(" ") }}</span>
+        </span>
+        <span class="hero__amp">&amp;</span>
+        <span class="hero__person">
+          <span class="hero__first">{{ two[0] }}</span>
+          <span class="hero__rest">{{ two.slice(1).join(" ") }}</span>
+        </span>
+      </h1>
+      <div class="hero__meta">
+        <span>{{ hero.dateLabel }}</span>
+        {% if hero.venueLabel %}<span class="hero__meta-divider" aria-hidden="true"></span><span>{{ hero.venueLabel }}</span>{% endif %}
+        {% if hero.locationLabel %}<span class="hero__meta-divider" aria-hidden="true"></span><span>{{ hero.locationLabel }}</span>{% endif %}
+      </div>
+      {% if hero.subheading %}<p class="hero__subheading">{{ hero.subheading }}</p>{% endif %}
+    </div>
+  </div>
+  <div class="container">
+    <div class="hero__stage">
+      <div class="hero__photos">
+        {% for photo in hero.photos %}
+          <figure class="hero__photo{% if photo.shape == 'landscape' %} hero__photo--landscape{% endif %}{% if not photo.src %} hero__photo--placeholder{% endif %}"{% if not photo.src %} aria-hidden="true"{% endif %}>
+            {% if photo.src %}<img src="{{ photo.src }}" alt="{{ photo.alt }}" decoding="async" />{% else %}<span class="hero__photo-label">Photo</span>{% endif %}
+          </figure>
+        {% endfor %}
+      </div>
+    <div class="hero__letter">
+      {% for p in note.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      <p class="hero__signoff">{{ note.signoff }}<br /><span class="hero__signature">{{ note.signature }}</span></p>
+    </div>
+    </div>
+  </div>
+</section>
+<script src="/js/hero-photos.js" defer></script>

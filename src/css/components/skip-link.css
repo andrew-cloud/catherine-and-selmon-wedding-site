@@ -1,0 +1,20 @@
+/**
+ * Skip link — first focusable element on every page. Hidden until
+ * keyboard-focused, then jumps above the header so keyboard/screen
+ * reader users can bypass navigation.
+ */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-inverted-bg);
+  color: var(--color-inverted-fg);
+  border-radius: var(--border-radius-sm);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}

@@ -1,0 +1,62 @@
+/**
+ * LAYOUT
+ * Structural, content-agnostic building blocks shared by every section:
+ * the centered container, section padding rhythm, and a couple of
+ * generic grid patterns. Sections compose these instead of redefining
+ * their own width/spacing rules.
+ */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.section {
+  padding-block: var(--section-spacing);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.section--alt {
+  background-color: var(--color-bg-alt);
+}
+
+.section--inverted {
+  background-color: var(--color-inverted-bg);
+  color: var(--color-inverted-fg);
+  border-top-color: transparent;
+}
+
+.section__header {
+  max-width: 40rem;
+  margin-bottom: var(--space-7);
+  text-align: center;
+  margin-inline: auto;
+}
+
+.section--inverted .section__intro {
+  color: var(--color-fg-muted);
+  margin-inline: auto;
+}
+
+/* Simple responsive grid for card-style collections (card lists) */
+.grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 55rem) {
+  .grid--3 {
+    grid-template-columns: 1fr;
+  }
+}

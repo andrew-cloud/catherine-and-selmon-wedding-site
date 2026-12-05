@@ -1,0 +1,17 @@
+/**
+ * RSVP — placeholder text until RSVP tracking (per-guest lookup,
+ * still TBD architecture) is built. Add a button here once there's
+ * something for it to submit to.
+ */
+.rsvp-card {
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.rsvp-card__text {
+  color: var(--color-fg-muted);
+  margin-inline: auto;
+  margin-bottom: 0;
+}
+

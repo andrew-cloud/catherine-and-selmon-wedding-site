@@ -1,0 +1,32 @@
+/**
+ * MAIN STYLESHEET — entry point.
+ *
+ * Bundled at build time (postcss-import + cssnano) into a single
+ * minified file, so this modular split costs nothing in production —
+ * one request, one file. Import order matters: tokens define the
+ * vocabulary, base styles bare elements, layout provides structural
+ * primitives, and components style named UI pieces last so they can
+ * rely on everything above.
+ *
+ * Rule of thumb for anyone editing this later: a new visual pattern
+ * used by more than one section belongs in its own file under
+ * components/ and gets imported here — never inline, never a one-off
+ * <style> block.
+ */
+
+@import "tokens.css";
+@import "base.css";
+@import "layout.css";
+
+@import "components/skip-link.css";
+@import "components/site-header.css";
+@import "components/button.css";
+@import "components/status-pill.css";
+@import "components/monogram.css";
+@import "components/hero.css";
+@import "components/details-section.css";
+@import "components/travel-section.css";
+@import "components/dress-code-section.css";
+@import "components/faq-section.css";
+@import "components/rsvp-section.css";
+@import "components/site-footer.css";

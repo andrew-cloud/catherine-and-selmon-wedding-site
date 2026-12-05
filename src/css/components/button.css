@@ -1,0 +1,50 @@
+/**
+ * Button — the single reusable call-to-action style, used for the
+ * details "Get Directions" link and the RSVP section. Three variants:
+ * solid (default, highest emphasis), outline (for use on inverted/dark
+ * surfaces, same visual weight as solid), and disabled (visually a
+ * button, but inert — used where a feature like RSVP isn't live yet;
+ * never a real <a>/<button> since there's nowhere for it to go).
+ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: inherit;
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  background-color: var(--color-inverted-fg);
+  color: var(--color-inverted-bg);
+}
+
+.btn--disabled {
+  background-color: transparent;
+  color: var(--color-fg-muted);
+  border-color: var(--color-border);
+  cursor: default;
+  pointer-events: none;
+}

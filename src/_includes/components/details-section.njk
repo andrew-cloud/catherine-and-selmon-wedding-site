@@ -1,0 +1,18 @@
+<section class="section section--alt" id="details">
+  <div class="container">
+    <div class="section__header">
+      <h2>{{ details.heading }}</h2>
+    </div>
+    <div class="details-card">
+      <p class="details-card__datetime">{{ details.dateLabel }}</p>
+      <p class="details-card__time">{{ details.timeLabel }}</p>
+      <div class="details-card__rule" aria-hidden="true"></div>
+      <h3 class="details-card__venue">{{ details.venue }}</h3>
+      <p class="details-card__address">
+        {{ details.addressLine1 }}<br />
+        {{ details.addressLine2 }}
+      </p>
+      {% if details.note %}<p class="details-card__note">{{ details.note }}</p>{% endif %}
+    </div>
+  </div>
+</section>

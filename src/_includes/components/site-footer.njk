@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>&copy; {% currentYear %} {{ site.title }}</p>
+    <div class="site-footer__links">
+      {% if site.instagram %}
+        <a href="{{ site.instagram }}">Instagram</a>
+      {% endif %}
+      {% if site.contactEmail %}<a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a>{% endif %}
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,112 @@
+/**
+ * DESIGN TOKENS
+ * Single source of truth for color, type, spacing, and other design
+ * primitives. Nothing else in the codebase should hard-code a raw
+ * color/px value — reference a token instead. Change the look of the
+ * whole site by editing values here.
+ *
+ * Direction: fine stationery / letterpress invitation. Warm ivory
+ * paper tones, near-black ink (never pure #000, always warmed slightly
+ * to feel like ink on paper), a serif for display type and a
+ * wide-tracked sans for labels/eyebrows — echoing the embossed
+ * lettering + uncoated cardstock in the moodboard. Fonts are
+ * system-stack for now (no webfont loading) so this can evolve without
+ * touching component CSS — a couple's monogram/logotype is still TBD,
+ * see the .monogram component for its placeholder.
+ */
+
+:root {
+  /* --- Color --- */
+  --color-bg: #f8f4ec; /* warm ivory paper */
+  --color-bg-alt: #efe7d8; /* deeper warm paper, for alternating sections */
+  --color-bg-inset: #f1ead9; /* card/panel fill, between bg and bg-alt */
+  --color-fg: #2a241d; /* warm near-black ink */
+  --color-fg-muted: #6e6353; /* warm taupe-grey */
+  --color-border: #ddd0b3;
+  --color-border-strong: #2a241d;
+  --color-accent: #2a241d; /* single accent, same as ink while palette is neutral */
+
+  /* The one deliberate exception to "neutral for now": TBD/placeholder
+     content needs a marker distinct from body text so it reads as
+     "not final yet" at a glance. Always paired with a text label too,
+     never color alone. */
+  --color-tbd: #a3402f;
+  --color-tbd-bg: #f3e3d8;
+  --color-danger: #a3402f;
+
+  /* Inverted (dark) surface, used sparingly for contrast sections */
+  --color-inverted-bg: #2a241d;
+  --color-inverted-fg: #f8f4ec;
+
+  /* --- Typography --- */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, "Times New Roman", serif;
+
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-serif);
+  /* Handwriting for small accents (the hero date). Loaded from Google
+     Fonts in base.njk. Backup choice: "Homemade Apple" — to switch,
+     change the family name here and in base.njk's font link, and
+     drop the hero date size to about clamp(1.3rem, 3vw, 1.8rem). */
+  --font-script: "Nothing You Could Do", "Segoe Script", cursive;
+
+  --font-size-xs: 0.8rem;
+  --font-size-sm: 0.9rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.15rem;
+  --font-size-lg: 1.4rem;
+  --font-size-xl: 1.9rem;
+  --font-size-2xl: 2.6rem;
+  --font-size-3xl: 3.6rem;
+
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.35;
+  --line-height-normal: 1.6;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Wide letter-spacing is a recurring motif (eyebrows, labels, the
+     monogram placeholder) — echoes the tracked-out embossed caps in
+     the moodboard. */
+  --tracking-label: 0.14em;
+
+  /* --- Spacing scale (rem-based, 4px root step) --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* --- Layout --- */
+  --container-max-width: 68rem;
+  --container-padding: var(--space-5);
+  --container-narrow: 40rem;
+  --section-spacing: var(--space-9);
+
+  /* --- Borders / shape --- */
+  --border-width: 1px;
+  --border-radius-sm: 1px;
+  --border-radius-md: 2px;
+  --border-radius-lg: 8px;
+
+  /* --- Motion --- */
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms ease;
+}
+
+/* Respect reduced-motion preference site-wide */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-normal: 0ms;
+  }
+}

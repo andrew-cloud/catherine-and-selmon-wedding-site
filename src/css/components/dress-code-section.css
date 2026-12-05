@@ -1,0 +1,27 @@
+/**
+ * Dress code — a single centered card in the same invitation-insert
+ * style as the details card.
+ */
+.dress-code {
+  max-width: 32rem;
+  margin-inline: auto;
+  text-align: center;
+  padding: var(--space-7) var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.dress-code__attire {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-4);
+}
+
+.dress-code__text {
+  color: var(--color-fg-muted);
+}
+
+.dress-code__avoid {
+  font-size: var(--font-size-sm);
+  margin-bottom: 0;
+}

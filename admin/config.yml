@@ -1,0 +1,131 @@
+# Decap CMS configuration.
+#
+# `backend` is intentionally left as a placeholder — it depends on the
+# hosting choice, which hasn't been made yet (Netlify vs. Cloudflare
+# Pages). Swap the block below for the real one once hosting is
+# decided; nothing else in this file needs to change.
+#
+# For now, `local_backend: true` lets you run the CMS against your own
+# machine during development — start it with `npx decap-server` in one
+# terminal and `npm run dev` in another, then open /admin/.
+local_backend: true
+
+backend:
+  name: git-gateway # TODO: replace with "github" + base_url if using Cloudflare Pages
+  branch: main
+
+media_folder: "public/images"
+public_folder: "/images"
+
+publish_mode: simple
+
+collections:
+  # --- Global site settings ---
+  - name: "site"
+    label: "Site Settings"
+    file: "src/_data/site.json"
+    description: "Couple names, wedding date, contact details, and nav links."
+    fields:
+      - { label: "Site Title (Couple Names)", name: "title", widget: "string" }
+      - { label: "Tagline", name: "tagline", widget: "string" }
+      - { label: "SEO Description", name: "description", widget: "text", hint: "Shown in search engine results and social sharing previews." }
+      - { label: "Website Address", name: "url", widget: "string", required: false, hint: "The site's live web address once it's hosted, e.g. https://catherineandselmon.com (no trailing slash)." }
+      - { label: "Wedding Date", name: "weddingDate", widget: "date", format: "YYYY-MM-DD" }
+      - { label: "Contact Email", name: "contactEmail", widget: "string", required: false, hint: "Leave blank to hide the email link in the footer." }
+      - { label: "Instagram URL", name: "instagram", widget: "string", required: false, hint: "Leave blank to hide the Instagram link in the footer." }
+      - label: "Navigation Links"
+        name: "nav"
+        widget: "list"
+        fields:
+          - { label: "Label", name: "label", widget: "string" }
+          - { label: "Link", name: "href", widget: "string" }
+
+  # --- Hero (top of page) ---
+  - name: "hero"
+    label: "Hero (Top Banner)"
+    file: "src/_data/hero.json"
+    fields:
+      - { label: "Partner One (Full Name)", name: "partnerOne", widget: "string" }
+      - { label: "Partner Two (Full Name)", name: "partnerTwo", widget: "string" }
+      - { label: "Date Label", name: "dateLabel", widget: "string" }
+      - { label: "Venue Label", name: "venueLabel", widget: "string", required: false, hint: "Leave blank to hide." }
+      - { label: "Location Label", name: "locationLabel", widget: "string", required: false, hint: "Leave blank to hide." }
+      - { label: "Subheading", name: "subheading", widget: "text", required: false, hint: "Leave blank to hide." }
+      - label: "Scattered Photos"
+        name: "photos"
+        widget: "list"
+        hint: "The prints scattered behind the letter. Up to six show on large screens, two on phones. Leave a photo empty to show a blank placeholder."
+        fields:
+          - { label: "Photo", name: "src", widget: "image", required: false }
+          - { label: "Description (for screen readers)", name: "alt", widget: "string", required: false }
+          - { label: "Shape", name: "shape", widget: "select", options: ["portrait", "landscape"], default: "portrait", hint: "Match the photo: tall photos portrait, wide photos landscape." }
+
+  # --- Note from the couple ---
+  - name: "note"
+    label: "Letter to Guests (Top of Page)"
+    file: "src/_data/note.json"
+    fields:
+      - { label: "Paragraphs", name: "paragraphs", widget: "list", field: { label: "Paragraph", name: "paragraph", widget: "text" } }
+      - { label: "Sign-off", name: "signoff", widget: "string" }
+      - { label: "Signature", name: "signature", widget: "string" }
+
+  # --- Ceremony & reception details ---
+  - name: "details"
+    label: "Details (Ceremony & Reception)"
+    file: "src/_data/details.json"
+    fields:
+      - { label: "Heading", name: "heading", widget: "string" }
+      - { label: "Date Label", name: "dateLabel", widget: "string" }
+      - { label: "Time Label", name: "timeLabel", widget: "string" }
+      - { label: "Venue Name", name: "venue", widget: "string" }
+      - { label: "Address Line 1", name: "addressLine1", widget: "string" }
+      - { label: "Address Line 2", name: "addressLine2", widget: "string" }
+      - { label: "Note", name: "note", widget: "text", required: false }
+
+
+  # --- Travel & stay ---
+  - name: "travel"
+    label: "Travel & Stay"
+    file: "src/_data/travel.json"
+    fields:
+      - { label: "Heading", name: "heading", widget: "string" }
+      - { label: "Venue Name", name: "venue", widget: "string", required: false }
+      - { label: "Venue Address", name: "address", widget: "string" }
+      - { label: "Map Link", name: "mapHref", widget: "string" }
+      - { label: "Intro", name: "intro", widget: "text" }
+      - { label: "Coming Soon Note", name: "comingSoon", widget: "string", required: false }
+
+  # --- FAQ ---
+  - name: "faq"
+    label: "FAQ"
+    file: "src/_data/faq.json"
+    fields:
+      - { label: "Heading", name: "heading", widget: "string" }
+      - label: "Questions"
+        name: "items"
+        widget: "list"
+        fields:
+          - { label: "Question", name: "question", widget: "string" }
+          - { label: "Answer", name: "answer", widget: "text", hint: "Leave a blank line between paragraphs." }
+      - { label: "Closing Line", name: "outro", widget: "text", required: false }
+
+  # --- Dress code ---
+  - name: "dresscode"
+    label: "Dress Code"
+    file: "src/_data/dresscode.json"
+    fields:
+      - { label: "Heading", name: "heading", widget: "string" }
+      - { label: "Attire", name: "attire", widget: "string" }
+      - { label: "Text", name: "text", widget: "text" }
+      - { label: "Colors to Avoid", name: "avoid", widget: "text", required: false }
+
+
+
+  # --- RSVP ---
+  - name: "rsvp"
+    label: "RSVP"
+    file: "src/_data/rsvp.json"
+    fields:
+      - { label: "Heading", name: "heading", widget: "string" }
+      - { label: "Text", name: "text", widget: "text" }
+      - { label: "Is Open", name: "isOpen", widget: "boolean", hint: "Not wired up to anything yet — RSVP tracking is still being designed." }

@@ -1,0 +1,39 @@
+/**
+ * FAQ — a simple always-open list: each question as a small serif
+ * heading with its answer beneath, separated by hairline rules.
+ */
+.faq-list {
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.faq-item {
+  padding-block: var(--space-5);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.faq-item__question {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-normal);
+}
+
+.faq-item__answer {
+  color: var(--color-fg-muted);
+  max-width: 60ch;
+}
+
+.faq-item__answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-outro {
+  max-width: var(--container-narrow);
+  margin: var(--space-7) auto 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  color: var(--color-fg-muted);
+}

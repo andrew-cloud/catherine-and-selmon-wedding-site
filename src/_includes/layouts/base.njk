@@ -1,0 +1,53 @@
+{% set pageTitle = (title + " — " + site.title) if title else (site.title + " — " + site.tagline) %}
+{% set pageDescription = description or site.description %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ pageDescription }}" />
+    {% if site.url %}<link rel="canonical" href="{{ site.url }}" />{% endif %}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&display=swap" />
+    <link rel="stylesheet" href="/css/main.css" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{ pageTitle }}" />
+    <meta property="og:description" content="{{ pageDescription }}" />
+    {% if site.url %}<meta property="og:url" content="{{ site.url }}" />{% endif %}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="{{ pageTitle }}" />
+    <meta name="twitter:description" content="{{ pageDescription }}" />
+
+    <!-- Structured data: the wedding event -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "{{ site.title }} — Wedding",
+        "startDate": "{{ site.weddingDate }}",
+        "location": {
+          "@type": "Place",
+          "name": "{{ details.venue }}",
+          "address": "{{ details.addressLine1 }}, {{ details.addressLine2 }}"
+        }
+        {% if site.url %},"url": "{{ site.url }}"{% endif %}
+        {% if pageDescription %},"description": "{{ pageDescription }}"{% endif %}
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    {% include "components/site-header.njk" %}
+
+    <main id="main">
+      {{ content | safe }}
+    </main>
+
+    {% include "components/site-footer.njk" %}
+  </body>
+</html>

@@ -1,0 +1,37 @@
+/**
+ * Monogram placeholder — stands in for the couple's monogram/logotype,
+ * which hasn't been designed yet. Deliberately marked as a placeholder
+ * (dashed border + caption) rather than faked with real type, the same
+ * way Jasmina's site shows a plain labeled box where a photo hasn't
+ * been uploaded yet. Swap this whole component out once a real
+ * monogram exists — nothing else references it.
+ */
+.monogram {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.monogram__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  letter-spacing: 0.05em;
+  color: var(--color-fg-muted);
+}
+
+.monogram__caption {
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-fg-muted);
+  opacity: 0.8;
+}

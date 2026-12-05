@@ -1,0 +1,31 @@
+{
+  "title": "Catherine & Selmon",
+  "tagline": "We're getting married",
+  "description": "Join us for Catherine & Selmon's wedding weekend at Endicott Estate in Dedham, Massachusetts — October 2nd, 2027.",
+  "url": "",
+  "weddingDate": "2027-10-02",
+  "contactEmail": "",
+  "instagram": "",
+  "nav": [
+    {
+      "label": "RSVP",
+      "href": "/#rsvp"
+    },
+    {
+      "label": "Details",
+      "href": "/#details"
+    },
+    {
+      "label": "Travel",
+      "href": "/#travel"
+    },
+    {
+      "label": "Dress Code",
+      "href": "/#dress-code"
+    },
+    {
+      "label": "FAQ",
+      "href": "/#faq"
+    }
+  ]
+}

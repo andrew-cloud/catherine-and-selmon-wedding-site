@@ -1,0 +1,26 @@
+{
+  "name": "catherine-and-selmon-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catherine & Selmon's wedding website — built with Eleventy + Decap CMS.",
+  "scripts": {
+    "build:css": "cross-env NODE_ENV=production postcss src/css/main.css -o .tmp/css/main.css",
+    "watch:css": "postcss src/css/main.css -o .tmp/css/main.css --watch",
+    "build": "npm run build:css && eleventy",
+    "dev": "concurrently \"npm:watch:css\" \"eleventy --serve\"",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy-img": "^7.0.0",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "cssnano": "^7.0.1",
+    "html-minifier-terser": "^7.2.0",
+    "luxon": "^3.4.4",
+    "postcss": "^8.4.38",
+    "postcss-cli": "^11.0.0",
+    "postcss-import": "^16.1.0"
+  }
+}

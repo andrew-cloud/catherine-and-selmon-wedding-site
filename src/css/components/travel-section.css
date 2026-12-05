@@ -1,0 +1,32 @@
+/**
+ * Travel & Stay — venue address, getting-there note, and a
+ * coming-soon line for hotel/transport details.
+ */
+
+.travel-intro {
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.travel-intro__address {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-3);
+}
+
+.travel-intro__text {
+  color: var(--color-fg-muted);
+}
+
+.travel-intro__soon {
+  font-family: var(--font-heading);
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+.travel-intro__venue {
+  display: block;
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-1);
+}

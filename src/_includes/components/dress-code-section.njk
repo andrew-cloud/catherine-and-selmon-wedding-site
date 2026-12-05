@@ -1,0 +1,12 @@
+<section class="section section--alt" id="dress-code">
+  <div class="container">
+    <div class="section__header">
+      <h2>{{ dresscode.heading }}</h2>
+    </div>
+    <div class="dress-code">
+      <p class="dress-code__attire">{{ dresscode.attire }}</p>
+      <p class="dress-code__text">{{ dresscode.text }}</p>
+      {% if dresscode.avoid %}<p class="dress-code__avoid">{{ dresscode.avoid }}</p>{% endif %}
+    </div>
+  </div>
+</section>

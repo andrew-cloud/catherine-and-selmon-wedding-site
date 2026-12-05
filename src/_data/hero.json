@@ -1,0 +1,40 @@
+{
+  "partnerOne": "Catherine Charlotte Gleason",
+  "partnerTwo": "Selmon Saeid Rafey",
+  "dateLabel": "October 2nd, 2027",
+  "venueLabel": "",
+  "locationLabel": "",
+  "subheading": "",
+  "photos": [
+    {
+      "src": "/images/hero/photo-1.jpg",
+      "alt": "Catherine and Selmon laughing in front of an ivy-covered brick wall",
+      "shape": "portrait"
+    },
+    {
+      "src": "/images/hero/photo-2.jpg",
+      "alt": "Catherine and Selmon leaning against a sunlit brick wall",
+      "shape": "portrait"
+    },
+    {
+      "src": "/images/hero/photo-3.jpg",
+      "alt": "Catherine and Selmon outside a flower shop with autumn displays",
+      "shape": "landscape"
+    },
+    {
+      "src": "/images/hero/photo-4.jpg",
+      "alt": "Close-up of Catherine's hand and engagement ring",
+      "shape": "landscape"
+    },
+    {
+      "src": "/images/hero/photo-5.jpg",
+      "alt": "Catherine and Selmon at sunset under autumn trees",
+      "shape": "portrait"
+    },
+    {
+      "src": "/images/hero/photo-6.jpg",
+      "alt": "Catherine and Selmon embracing by the river with the city skyline behind",
+      "shape": "portrait"
+    }
+  ]
+}

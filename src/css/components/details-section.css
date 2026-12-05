@@ -1,0 +1,50 @@
+/**
+ * Details — the ceremony/reception info card. Styled like a printed
+ * invitation insert: bordered panel, centered, generous whitespace.
+ */
+.details-card {
+  max-width: 32rem;
+  margin-inline: auto;
+  text-align: center;
+  padding: var(--space-8) var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  background-color: var(--color-bg-inset);
+}
+
+.details-card__venue {
+  margin-bottom: var(--space-2);
+}
+
+.details-card__address {
+  color: var(--color-fg-muted);
+  margin-bottom: var(--space-6);
+}
+
+.details-card__address:last-child {
+  margin-bottom: 0;
+}
+
+.details-card__rule {
+  width: 2.5rem;
+  height: 1px;
+  background-color: var(--color-border-strong);
+  opacity: 0.4;
+  margin: var(--space-5) auto;
+}
+
+.details-card__datetime {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-1);
+}
+
+.details-card__time {
+  color: var(--color-fg-muted);
+  margin-bottom: 0;
+}
+
+.details-card__note {
+  font-size: var(--font-size-sm);
+  color: var(--color-fg-muted);
+  margin-bottom: 0;
+}

@@ -1,0 +1,10 @@
+node_modules/
+_site/
+.tmp/
+.DS_Store
+.cache/
+
+# Original full-size photos (web copies live in public/images)
+photos/
+# Old export of the site
+website.zip
