@@ -1,17 +1,135 @@
 /**
  * RSVP — placeholder text until RSVP tracking (per-guest lookup,
- * still TBD architecture) is built. Add a button here once there's
- * something for it to submit to.
+ * still TBD architecture) is built, set as the address on the front of
+ * an envelope drawn entirely in CSS: paper body with faint back-flap
+ * folds showing through, an oxblood stamp with perforated edges, and a
+ * round postmark with wavy cancel lines.
  */
-.rsvp-card {
-  max-width: var(--container-narrow);
+.rsvp-envelope {
+  position: relative;
+  max-width: 36rem;
+  aspect-ratio: 8 / 5;
   margin-inline: auto;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-7) var(--space-6);
+  background-color: #f3ebdc;
+  /* The back flaps showing faintly through the paper */
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(42, 36, 29, 0.07) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to top left, transparent calc(50% - 0.5px), rgba(42, 36, 29, 0.07) 50%, transparent calc(50% + 0.5px));
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 14px 32px rgba(42, 36, 29, 0.14), 0 2px 4px rgba(42, 36, 29, 0.08);
+  transform: rotate(-1.2deg);
+}
+
+.rsvp-envelope__text {
+  position: relative;
+  z-index: 1;
+  max-width: 24rem;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+  text-align: center;
+  color: var(--color-fg);
+}
+
+/* Stamp: oxblood with a perforated edge made by masking out a ring of
+   small circles. */
+.rsvp-envelope__stamp {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  width: 72px;
+  height: 90px; /* multiples of the 9px perforation */
+  display: grid;
+  place-items: center;
+  background-color: var(--color-hero-bg);
+  --perf: radial-gradient(circle at 50% 50%, transparent 3px, #000 3.5px);
+  /* Hole centres sit exactly on the edges (grid offset by half a cell),
+     so the border is scalloped; a solid inner rectangle fills the rest. */
+  -webkit-mask: var(--perf) -4.5px -4.5px / 9px 9px, linear-gradient(#000, #000) 3.5px 3.5px / calc(100% - 7px) calc(100% - 7px) no-repeat;
+  mask: var(--perf) -4.5px -4.5px / 9px 9px, linear-gradient(#000, #000) 3.5px 3.5px / calc(100% - 7px) calc(100% - 7px) no-repeat;
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+  transform: rotate(3deg);
+}
+
+.rsvp-envelope__stamp span {
+  display: grid;
+  place-items: center;
+  width: calc(100% - 1.25rem);
+  height: calc(100% - 1.25rem);
+  border: var(--border-width) solid rgba(248, 244, 236, 0.5);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--font-size-md);
+  color: var(--color-inverted-fg);
+}
+
+/* Postmark: a double ring with town and date, plus wavy cancel lines
+   running off toward the stamp. */
+.rsvp-envelope__postmark {
+  position: absolute;
+  top: var(--space-6);
+  right: 6.5rem;
+  display: flex;
+  align-items: center;
+  color: rgba(42, 36, 29, 0.38);
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.rsvp-envelope__postmark-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  font-family: var(--font-label);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
   text-align: center;
 }
 
-.rsvp-card__text {
-  color: var(--color-fg-muted);
-  margin-inline: auto;
-  margin-bottom: 0;
+.rsvp-envelope__cancel {
+  width: 4.5rem;
+  height: 1.75rem;
+  margin-left: 0.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
 }
 
+@media (max-width: 34rem) {
+  .rsvp-envelope {
+    aspect-ratio: auto;
+    min-height: 15rem;
+    padding: 7rem var(--space-5) var(--space-6);
+  }
+
+  .rsvp-envelope__stamp {
+    top: var(--space-4);
+    right: var(--space-4);
+    width: 63px;
+    height: 81px;
+  }
+
+  .rsvp-envelope__postmark {
+    top: var(--space-5);
+    right: 5.25rem;
+  }
+
+  .rsvp-envelope__cancel {
+    display: none;
+  }
+}

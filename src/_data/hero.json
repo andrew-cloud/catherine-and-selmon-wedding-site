@@ -1,6 +1,7 @@
 {
   "partnerOne": "Catherine Charlotte Gleason",
   "partnerTwo": "Selmon Saeid Rafey",
+  "showDateLine": false,
   "dateLabel": "October 2nd, 2027",
   "venueLabel": "Endicott Estate",
   "locationLabel": "",
@@ -17,9 +18,9 @@
       "shape": "portrait"
     },
     {
-      "src": "/images/hero/photo-3.jpg",
-      "alt": "Catherine and Selmon outside a flower shop with autumn displays",
-      "shape": "landscape"
+      "src": "/images/hero/photo-7.jpg",
+      "alt": "Catherine and Selmon walking past a brownstone stoop",
+      "shape": "portrait"
     },
     {
       "src": "/images/hero/photo-4.jpg",
@@ -35,6 +36,16 @@
       "src": "/images/hero/photo-6.jpg",
       "alt": "Catherine and Selmon embracing by the river with the city skyline behind",
       "shape": "portrait"
+    },
+    {
+      "src": "/images/hero/photo-8.jpg",
+      "alt": "Catherine and Selmon kissing with the sun through willow branches",
+      "shape": "landscape"
+    },
+    {
+      "src": "/images/hero/photo-3.jpg",
+      "alt": "Catherine and Selmon outside a flower shop with autumn displays",
+      "shape": "landscape"
     }
   ]
 }

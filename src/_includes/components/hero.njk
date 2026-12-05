@@ -15,11 +15,13 @@
           <span class="hero__rest">{{ two.slice(1).join(" ") }}</span>
         </span>
       </h1>
+      {% if hero.showDateLine %}
       <div class="hero__meta">
         <span>{{ hero.dateLabel }}</span>
-        {% if hero.venueLabel %}<span class="hero__meta-dash" aria-hidden="true">—</span><span>{{ hero.venueLabel }}</span>{% endif %}
-        {% if hero.locationLabel %}<span class="hero__meta-dash" aria-hidden="true">—</span><span>{{ hero.locationLabel }}</span>{% endif %}
+        {% if hero.venueLabel %}<span class="hero__meta-item"><span class="hero__meta-dash" aria-hidden="true">—</span> {{ hero.venueLabel }}</span>{% endif %}
+        {% if hero.locationLabel %}<span class="hero__meta-item"><span class="hero__meta-dash" aria-hidden="true">—</span> {{ hero.locationLabel }}</span>{% endif %}
       </div>
+      {% endif %}
       {% if hero.subheading %}<p class="hero__subheading">{{ hero.subheading }}</p>{% endif %}
     </div>
   </div>
@@ -33,6 +35,11 @@
         {% endfor %}
       </div>
     <div class="hero__letter">
+      {% if note.details %}
+      <dl class="hero__letter-details">
+        {% for d in note.details %}<div class="hero__letter-row"><dt>{{ d.label }}:</dt><dd>{{ d.value }}</dd></div>{% endfor %}
+      </dl>
+      {% endif %}
       {% for p in note.paragraphs %}<p>{{ p }}</p>{% endfor %}
       <p class="hero__signoff">{{ note.signoff }}<br /><span class="hero__signature">{{ note.signature }}</span></p>
     </div>

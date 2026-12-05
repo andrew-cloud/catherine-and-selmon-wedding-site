@@ -47,6 +47,7 @@ collections:
     fields:
       - { label: "Partner One (Full Name)", name: "partnerOne", widget: "string" }
       - { label: "Partner Two (Full Name)", name: "partnerTwo", widget: "string" }
+      - { label: "Show Date Line Under Names", name: "showDateLine", widget: "boolean", required: false, hint: "Off while the date sits on the letter card." }
       - { label: "Date Label", name: "dateLabel", widget: "string" }
       - { label: "Venue Label", name: "venueLabel", widget: "string", required: false, hint: "Leave blank to hide." }
       - { label: "Location Label", name: "locationLabel", widget: "string", required: false, hint: "Leave blank to hide." }
@@ -54,7 +55,7 @@ collections:
       - label: "Scattered Photos"
         name: "photos"
         widget: "list"
-        hint: "The prints scattered behind the letter. Up to six show on large screens, two on phones. Leave a photo empty to show a blank placeholder."
+        hint: "The prints scattered behind the letter. Up to eight show on large screens, two on phones. Leave a photo empty to show a blank placeholder."
         fields:
           - { label: "Photo", name: "src", widget: "image", required: false }
           - { label: "Description (for screen readers)", name: "alt", widget: "string", required: false }
@@ -65,6 +66,13 @@ collections:
     label: "Letter to Guests (Top of Page)"
     file: "src/_data/note.json"
     fields:
+      - label: "Card Details (To / When / Where)"
+        name: "details"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Label", name: "label", widget: "string" }
+          - { label: "Value", name: "value", widget: "string" }
       - { label: "Paragraphs", name: "paragraphs", widget: "list", field: { label: "Paragraph", name: "paragraph", widget: "text" } }
       - { label: "Sign-off", name: "signoff", widget: "string" }
       - { label: "Signature", name: "signature", widget: "string" }

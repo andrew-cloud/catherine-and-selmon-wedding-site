@@ -15,9 +15,9 @@
   position: relative;
   isolation: isolate; /* keeps the glow layers below the band's text */
   overflow: hidden;
-  /* Bottom padding = the letter's overlap + 24px, so the letter card
-     starts 24px below the date line. */
-  padding-block: var(--space-9) calc(var(--space-5) + var(--hero-overlap));
+  /* Bottom padding = the letter's overlap + 64px, so the letter card
+     starts 64px below the names (the date line now lives on the card). */
+  padding-block: var(--space-9) calc(var(--space-8) + var(--hero-overlap));
   background-color: var(--color-hero-bg);
   color: var(--color-inverted-fg);
   text-align: center;
@@ -154,14 +154,17 @@
   justify-content: center;
   gap: 0 var(--space-3);
   margin-top: calc(var(--space-7) + var(--space-5)); /* 72px below the names */
-  font-family: var(--font-heading); /* same serif as Catherine & Selmon */
-  font-weight: 600; /* one step up; falls back to the serif's bold */
+  font-family: var(--font-hand); /* Caveat */
+  font-weight: 600; /* Caveat's real semibold */
   opacity: 0.9;
-  /* Base size clamp(0.88rem, 2.2vw - 0.17rem, 1.18rem), scaled up 20%
-     then down 10% (net x1.08) */
-  font-size: calc(clamp(0.88rem, calc(2.2vw - 0.17rem), 1.18rem) * 1.08);
-  letter-spacing: 0.01em;
+  font-size: clamp(1.2rem, calc(2.8vw + 0.45rem), 1.95rem);
+  letter-spacing: 0;
   line-height: 1.3;
+}
+
+/* The dash travels with the venue, so a wrapped line never ends on it */
+.hero__meta-item {
+  white-space: nowrap;
 }
 
 .hero__meta-dash {
@@ -190,7 +193,7 @@
   font-family: var(--font-heading);
   font-size: var(--font-size-md);
   line-height: var(--line-height-normal);
-  text-align: center;
+  text-align: left;
 }
 
 /* Inner hairline frame, like a printed card border */
@@ -201,6 +204,41 @@
   border: var(--border-width) solid var(--color-border);
   border-radius: calc(var(--border-radius-lg) / 2);
   pointer-events: none;
+}
+
+/* To / When / Where — filled in by hand at the top of the card, like
+   the address lines of a postcard (no rules under the answers). */
+/* One shared grid: the label column is only as wide as "Where:", so
+   the answers sit just past the longest label. */
+.hero__letter-details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-2) var(--space-2);
+  margin: 0 0 var(--space-6);
+}
+
+.hero__letter-row {
+  display: contents;
+}
+
+.hero__letter-details dt {
+  font-family: var(--font-label);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--color-fg-muted);
+}
+
+.hero__letter-details dd {
+  margin: 0;
+  font-family: var(--font-script); /* same handwriting as the signature */
+  font-weight: var(--font-weight-normal);
+  font-size: 1.33rem; /* 2pt smaller than 1.5rem */
+  line-height: 1.2;
+  text-align: left;
+  color: var(--color-fg);
 }
 
 .hero__letter p {
@@ -217,7 +255,7 @@
   display: inline-block;
   margin-top: var(--space-2);
   font-family: var(--font-script);
-  font-size: clamp(1.6rem, 3.4vw, 2rem);
+  font-size: clamp(1.43rem, calc(3.4vw - 0.17rem), 1.83rem); /* 2pt smaller */
   line-height: 1.2;
   color: var(--color-fg);
 }
@@ -230,7 +268,7 @@
   position: relative;
   max-width: 64rem;
   margin-inline: auto;
-  padding-bottom: 11rem; /* room for the lowest prints */
+  padding-bottom: 13rem; /* room for the lowest prints */
 }
 
 /* No z-index here on purpose: the prints share a stacking context with
@@ -301,12 +339,19 @@
   color: var(--color-fg-muted);
 }
 
-.hero__photo:nth-child(1) { left: 5%;  top: 3.5rem;  --r: -8deg; }
-.hero__photo:nth-child(2) { left: 0;   top: 11.5rem; --r: 6deg; }
-.hero__photo:nth-child(3) { left: 6%;  top: 22rem;   --r: -4deg; }
-.hero__photo:nth-child(4) { right: 2%; top: 3rem;    --r: 6deg; }
-.hero__photo:nth-child(5) { right: 11%; top: 11.5rem; --r: -6deg; }
-.hero__photo:nth-child(6) { right: 0;  top: 19.5rem; --r: 4deg; }
+/* Two cascading stacks of four, one down each side of the letter, laid
+   out to match an arrangement dragged into place by hand. Later prints
+   sit on top of earlier ones; all stay under the letter until picked up.
+   --edge keeps the outermost prints ~2rem inside the window. */
+.hero__photo { --edge: calc((64rem - 100vw) / 2 + 2rem); }
+.hero__photo:nth-child(1) { left: 1.7%;                   top: -1.65rem; --r: -8.5deg; } /* left: ivy wall */
+.hero__photo:nth-child(2) { left: calc(max(-1.5%, var(--edge)) + 1rem); top: 8.2rem; --r: 5deg; } /* left: brick wall, nudged 16px right */
+.hero__photo:nth-child(3) { left: 2.5%;                   top: 17rem;    --r: -5deg;   } /* left: brownstone stoop */
+.hero__photo:nth-child(4) { right: 0;                     top: -1.2rem;  --r: 7.5deg;  } /* right: ring */
+.hero__photo:nth-child(5) { right: max(-0.4%, var(--edge)); top: 7.5rem;  --r: -4.5deg; } /* right: sunset */
+.hero__photo:nth-child(6) { right: 2.8%;                  top: 20rem;    --r: 4deg;    } /* right: river hug */
+.hero__photo:nth-child(7) { left: max(-1%, var(--edge));   top: 31.6rem;  --r: 5deg;    } /* left: willow-sun kiss */
+.hero__photo:nth-child(8) { right: max(-2.3%, var(--edge)); top: 31.6rem; --r: -5.5deg; } /* right: flower shop */
 
 /* Narrower screens: the letter fills the width, so keep just two
    prints peeking out from under its bottom corners. */

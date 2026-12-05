@@ -55,6 +55,8 @@
   /* Futura-style geometric capitals for the middle/last names under the
      hero first names. Loaded from Google Fonts in base.njk. */
   --font-label: "Jost", var(--font-sans);
+  /* Handwriting with real weights, for the hero date line. */
+  --font-hand: "Caveat", "Segoe Script", cursive;
 
   --font-size-xs: 0.8rem;
   --font-size-sm: 0.9rem;
