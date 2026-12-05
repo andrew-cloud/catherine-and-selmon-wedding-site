@@ -1,14 +1,13 @@
 /**
  * Hero photos — lets guests pick up the scattered prints behind the
- * letter and move them around. Prints can go anywhere in the ivory area
- * under the dark band, across the full page width. The one you grab
- * comes to the top of the pile, above the letter card, and stays there
- * when dropped. Positions aren't saved; every visit starts from the
- * original scatter.
+ * letter and move them around anywhere in the hero, including over the
+ * names and date on the dark band, across the full page width. The one
+ * you grab comes to the top of the pile, above the letter card, and
+ * stays there when dropped. Positions aren't saved; every visit starts
+ * from the original scatter.
  */
 (function () {
   var stage = document.querySelector(".hero__stage");
-  var band = document.querySelector(".hero__band");
   var hero = document.querySelector(".hero");
   if (!stage || !window.PointerEvent) return;
 
@@ -27,17 +26,15 @@
       photo.classList.add("is-dragging");
       photo.style.zIndex = ++top;
 
-      // Prints can roam the whole width of the page (not just the
-      // content column), from the bottom of the dark band down to the
+      // Prints can roam the whole hero: the full width of the page, from
+      // the top of the dark band (over the names and date) down to the
       // end of this section.
       var r = photo.getBoundingClientRect();
       var area = (hero || stage).getBoundingClientRect();
-      var s = stage.getBoundingClientRect();
-      var minTop = band ? band.getBoundingClientRect().bottom : s.top;
       var maxLeft = document.documentElement.clientWidth;
       bounds = {
         minX: Math.max(area.left, 0) - r.left, maxX: Math.min(area.right, maxLeft) - r.right,
-        minY: minTop - r.top, maxY: area.bottom - r.bottom
+        minY: area.top - r.top, maxY: area.bottom - r.bottom
       };
       startX = e.clientX; startY = e.clientY;
       baseDx = dx; baseDy = dy;
