@@ -12,8 +12,12 @@ underlying rationale on each choice below.
 - **Decap CMS** — Git-backed content editor at `/admin`, loaded from a CDN script (no build step of its own).
 - **PostCSS** (`postcss-import` + `autoprefixer` + `cssnano`) — bundles the modular CSS files into one minified stylesheet at build time.
 
-Hosting/deploy target is **not yet decided** (Netlify vs. Cloudflare Pages —
-see `admin/config.yml`, the `backend:` block is a placeholder). RSVP and
+Hosted on **GitHub Pages** at
+https://andrew-cloud.github.io/catherine-and-selmon-wedding-site/ — every push
+to `main` rebuilds and redeploys via `.github/workflows/deploy.yml`, which sets
+`PATH_PREFIX` so links work under the repo's subfolder. The Decap CMS editor
+at `/admin` only works locally for now (its `backend:` block in
+`admin/config.yml` is still a placeholder). RSVP and
 per-guest login are also intentionally not built yet — see "What's not built
 yet" below.
 
@@ -53,9 +57,10 @@ site to look different, start in `tokens.css`.
   real RSVP tracking (not just a shared password), which needs an actual
   database. That backend hasn't been set up — the RSVP section on the site
   is a placeholder ("RSVP Opening Soon") pointing people to email instead.
-- **Hosting.** Netlify vs. Cloudflare Pages is still open — this decides how
-  Decap CMS's `backend:` block gets filled in, and how RSVP form submissions
-  and any password-gating would work.
+- **CMS on the live site.** GitHub Pages serves static files only, so the
+  `/admin` editor doesn't work there yet. Using it online would need a
+  GitHub OAuth helper for Decap, or moving hosting to Netlify/Cloudflare
+  Pages. RSVP submissions and any password-gating face the same choice.
 - **Couple's monogram/logotype.** Doesn't exist yet — `.monogram` in
   `src/_includes/components/monogram.njk` is a clearly-labeled dashed-border
   placeholder. Swap that one component out once real artwork exists.

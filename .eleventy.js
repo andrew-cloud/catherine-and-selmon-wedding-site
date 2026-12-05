@@ -1,7 +1,13 @@
+const { HtmlBasePlugin } = require("@11ty/eleventy");
 const { DateTime } = require("luxon");
 const { minify } = require("html-minifier-terser");
 
 module.exports = function (eleventyConfig) {
+  // Rewrites root-relative links (/css/..., /images/..., /#rsvp) to include
+  // the path prefix when the site is served from a subfolder, e.g. GitHub
+  // Pages at /catherine-and-selmon-wedding-site/. Locally the prefix is "/".
+  eleventyConfig.addPlugin(HtmlBasePlugin);
+
   // Minify HTML output, but only for real builds — skip during
   // `eleventy --serve` so dev rebuilds stay fast and readable.
   eleventyConfig.addTransform("htmlmin", async function (content, outputPath) {
@@ -51,6 +57,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addShortcode("currentYear", () => `${new Date().getFullYear()}`);
 
   return {
+    // Set by the GitHub Pages workflow; "/" for local dev and other hosts.
+    pathPrefix: process.env.PATH_PREFIX || "/",
     dir: {
       input: "src",
       includes: "_includes",
