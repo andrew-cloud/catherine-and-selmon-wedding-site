@@ -31,7 +31,7 @@
   background-position: center 21%;
   background-blend-mode: multiply;
   margin-inline: 16px; /* inset from the window edges */
-  border-radius: 0 0 16px 16px; /* rounded bottom corners */
+  border-radius: 0 0 12px 12px; /* rounded bottom corners only */
   color: var(--color-inverted-fg);
   text-align: center;
 }
@@ -357,20 +357,20 @@
 }
 
 /* Prints scattered around and under the letter, laid out to match an
-   arrangement dragged into place by hand: three down the left, three
-   down the right, two peeking out below. Source order is stacking order
+   arrangement dragged into place by hand: two down the left, three
+   down the right, three along the bottom. Source order is stacking order
    (later prints sit on top of earlier ones); all stay under the letter
    until picked up. --edge keeps the outermost prints ~2rem inside the
    window on mid-size screens. */
 .hero__photo { --edge: calc((64rem - 100vw) / 2 + 2rem); }
-.hero__photo:nth-child(1) { left: max(1.5rem, var(--edge));   top: 0.4rem;   --r: -8deg; } /* left: brick lane */
-.hero__photo:nth-child(2) { left: max(0.95rem, var(--edge));  top: 12.95rem; --r: 6deg;  } /* left: brick wall */
-.hero__photo:nth-child(3) { left: max(-0.7rem, var(--edge));  top: 27.9rem;  --r: 5deg;  } /* left: willow-sun kiss */
-.hero__photo:nth-child(4) { left: 16.75rem;                   top: 29.05rem; --r: -4deg; } /* bottom: brownstone stoop */
-.hero__photo:nth-child(5) { left: 32.6rem;                    top: 31.75rem; --r: -4deg; } /* bottom: flower shop */
-.hero__photo:nth-child(6) { right: max(-0.55rem, var(--edge)); top: 2.05rem; --r: 8deg;  } /* right: ring */
-.hero__photo:nth-child(7) { right: max(1.2rem, var(--edge));  top: 10.05rem; --r: -4deg; } /* right: sunset */
-.hero__photo:nth-child(8) { right: max(2.3rem, var(--edge));  top: 24.05rem; --r: 5deg;  } /* right: river hug */
+.hero__photo:nth-child(1) { left: max(1.25rem, var(--edge));  top: -2.3rem;  --r: -7deg; } /* left: brick lane */
+.hero__photo:nth-child(2) { left: max(1.55rem, var(--edge));  top: 12.5rem;  --r: 6deg;  } /* left: brick wall */
+.hero__photo:nth-child(3) { left: max(4rem, var(--edge));     top: 29rem;    --r: -7deg; } /* bottom left: brownstone stoop */
+.hero__photo:nth-child(4) { left: 17.5rem;                    top: 32.25rem; --r: 5deg;  } /* bottom: willow-sun kiss */
+.hero__photo:nth-child(5) { right: max(-2rem, var(--edge));   top: 1.6rem;   --r: 6deg;  } /* right: ring */
+.hero__photo:nth-child(6) { right: max(1.4rem, var(--edge));  top: 9.2rem;   --r: -5deg; } /* right: sunset */
+.hero__photo:nth-child(7) { right: max(1.45rem, var(--edge)); top: 24.1rem;  --r: 7deg;  } /* right: river hug */
+.hero__photo:nth-child(8) { left: 34.7rem;                    top: 31.5rem;  --r: -7deg; } /* bottom: flower shop */
 
 /* Narrower screens: the letter fills the width, so keep just two
    prints peeking out from under its bottom corners. */
