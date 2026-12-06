@@ -4,7 +4,7 @@
  * names and date on the dark band, across the full page width. The one
  * you grab comes to the top of the pile, above the letter card, and
  * stays there when dropped. Positions aren't saved; every visit starts
- * from the original scatter.
+ * from the original scatter, with each print's tilt shuffled slightly.
  *
  * While a print is moving it swings very slightly, like a card held at
  * the top: it leans away from the direction of travel, then wobbles
@@ -21,6 +21,16 @@
   // Swing tuning: degrees of lean per px/ms of sideways speed, the most
   // it will ever lean, and the spring that pulls it back upright.
   var LEAN = 2, MAX_LEAN = 3, STIFFNESS = 0.12, DAMPING = 0.3;
+
+  // Each visit, nudge every print's angle a few degrees either way from
+  // its laid-out tilt, so the pile looks freshly tossed down rather than
+  // arranged. The spread stays small enough that nothing jumps far.
+  var JITTER = 5; // max degrees added or taken away
+  stage.querySelectorAll(".hero__photo").forEach(function (photo) {
+    var base = parseFloat(getComputedStyle(photo).getPropertyValue("--r")) || 0;
+    var nudge = (Math.random() * 2 - 1) * JITTER;
+    photo.style.setProperty("--r", (base + nudge).toFixed(1) + "deg");
+  });
 
   stage.querySelectorAll(".hero__photo").forEach(function (photo) {
     var img = photo.querySelector("img");

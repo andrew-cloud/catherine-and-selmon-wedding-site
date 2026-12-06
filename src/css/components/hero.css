@@ -30,6 +30,8 @@
   background-size: cover;
   background-position: center 21%;
   background-blend-mode: multiply;
+  margin-inline: 16px; /* inset from the window edges */
+  border-radius: 0 0 16px 16px; /* rounded bottom corners */
   color: var(--color-inverted-fg);
   text-align: center;
 }
@@ -283,7 +285,7 @@
   position: relative;
   max-width: 64rem;
   margin-inline: auto;
-  padding-bottom: 13rem; /* room for the lowest prints */
+  padding-bottom: 15rem; /* room for the lowest prints */
 }
 
 /* No z-index here on purpose: the prints share a stacking context with
@@ -354,19 +356,21 @@
   color: var(--color-fg-muted);
 }
 
-/* Two cascading stacks of four, one down each side of the letter, laid
-   out to match an arrangement dragged into place by hand. Later prints
-   sit on top of earlier ones; all stay under the letter until picked up.
-   --edge keeps the outermost prints ~2rem inside the window. */
+/* Prints scattered around and under the letter, laid out to match an
+   arrangement dragged into place by hand: three down the left, three
+   down the right, two peeking out below. Source order is stacking order
+   (later prints sit on top of earlier ones); all stay under the letter
+   until picked up. --edge keeps the outermost prints ~2rem inside the
+   window on mid-size screens. */
 .hero__photo { --edge: calc((64rem - 100vw) / 2 + 2rem); }
-.hero__photo:nth-child(1) { left: 1.7%;                   top: -1.65rem; --r: -8.5deg; } /* left: ivy wall */
-.hero__photo:nth-child(2) { left: calc(max(-1.5%, var(--edge)) + 1rem); top: 8.2rem; --r: 5deg; } /* left: brick wall, nudged 16px right */
-.hero__photo:nth-child(3) { left: 2.5%;                   top: 17rem;    --r: -5deg;   } /* left: brownstone stoop */
-.hero__photo:nth-child(4) { right: 0;                     top: -1.2rem;  --r: 7.5deg;  } /* right: ring */
-.hero__photo:nth-child(5) { right: max(-0.4%, var(--edge)); top: 7.5rem;  --r: -4.5deg; } /* right: sunset */
-.hero__photo:nth-child(6) { right: 2.8%;                  top: 20rem;    --r: 4deg;    } /* right: river hug */
-.hero__photo:nth-child(7) { left: max(-1%, var(--edge));   top: 31.6rem;  --r: 5deg;    } /* left: willow-sun kiss */
-.hero__photo:nth-child(8) { right: max(-2.3%, var(--edge)); top: 31.6rem; --r: -5.5deg; } /* right: flower shop */
+.hero__photo:nth-child(1) { left: max(1.5rem, var(--edge));   top: 0.4rem;   --r: -8deg; } /* left: brick lane */
+.hero__photo:nth-child(2) { left: max(0.95rem, var(--edge));  top: 12.95rem; --r: 6deg;  } /* left: brick wall */
+.hero__photo:nth-child(3) { left: max(-0.7rem, var(--edge));  top: 27.9rem;  --r: 5deg;  } /* left: willow-sun kiss */
+.hero__photo:nth-child(4) { left: 16.75rem;                   top: 29.05rem; --r: -4deg; } /* bottom: brownstone stoop */
+.hero__photo:nth-child(5) { left: 32.6rem;                    top: 31.75rem; --r: -4deg; } /* bottom: flower shop */
+.hero__photo:nth-child(6) { right: max(-0.55rem, var(--edge)); top: 2.05rem; --r: 8deg;  } /* right: ring */
+.hero__photo:nth-child(7) { right: max(1.2rem, var(--edge));  top: 10.05rem; --r: -4deg; } /* right: sunset */
+.hero__photo:nth-child(8) { right: max(2.3rem, var(--edge));  top: 24.05rem; --r: 5deg;  } /* right: river hug */
 
 /* Narrower screens: the letter fills the width, so keep just two
    prints peeking out from under its bottom corners. */

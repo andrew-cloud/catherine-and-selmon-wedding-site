@@ -13,8 +13,9 @@
 .site-header {
   position: fixed;
   top: 0;
-  left: 0;
-  right: 0;
+  left: 16px; /* same inset and corners as the hero band */
+  right: 16px;
+  border-radius: 0 0 16px 16px;
   z-index: 50;
   font-family: var(--font-label); /* Jost, same as the middle/last names */
   color: var(--color-inverted-fg);
