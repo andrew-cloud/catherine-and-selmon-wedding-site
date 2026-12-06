@@ -71,6 +71,11 @@ p {
   max-width: 65ch;
 }
 
+/* Keep anchor jumps (#rsvp etc.) clear of the fixed header */
+html {
+  scroll-padding-top: var(--header-h, 3.5rem);
+}
+
 a {
   color: inherit;
   text-decoration-thickness: 1px;

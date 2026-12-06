@@ -17,7 +17,9 @@
   overflow: hidden;
   /* Bottom padding = the letter's overlap + 64px, so the letter card
      starts 64px below the names (the date line now lives on the card). */
-  padding-block: var(--space-9) calc(var(--space-8) + var(--hero-overlap));
+  /* Top padding includes the header that floats over the band, so the
+     names sit where they did when the header had its own strip. */
+  padding-block: calc(var(--space-9) + var(--header-h, 3.5rem)) calc(var(--space-8) + var(--hero-overlap));
   background-color: var(--color-hero-bg);
   color: var(--color-inverted-fg);
   text-align: center;
