@@ -102,7 +102,7 @@
   --border-width: 1px;
   --border-radius-sm: 1px;
   --border-radius-md: 2px;
-  --border-radius-lg: 8px;
+  --border-radius-lg: 4px;
 
   /* --- Motion --- */
   --transition-fast: 120ms ease;

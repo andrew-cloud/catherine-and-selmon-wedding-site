@@ -16,6 +16,7 @@
   left: 0;
   right: 0;
   z-index: 50;
+  font-family: var(--font-label); /* Jost, same as the middle/last names */
   color: var(--color-inverted-fg);
   background-color: transparent;
   transition: background-color var(--transition-normal), box-shadow var(--transition-normal);
@@ -42,9 +43,8 @@ body:not(:has(.hero)) {
 }
 
 .site-header__wordmark {
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-size: 0.875rem; /* 14px, same as the nav links */
+  font-weight: var(--font-weight-normal);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   line-height: 1;
@@ -64,18 +64,18 @@ body:not(:has(.hero)) {
 
 .site-nav__link {
   display: inline-block;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
+  font-size: 0.875rem; /* 14px */
+  font-weight: var(--font-weight-normal);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1;
   text-decoration: none;
   padding-block: var(--space-1);
-  border-bottom: 2px solid transparent;
-  transition: border-color var(--transition-fast);
+  border-bottom: 2px solid rgba(248, 244, 236, 0); /* same ivory, fully clear */
+  transition: border-color 0.3s ease; /* underline fades in and out */
 }
 
 .site-nav__link:hover,
 .site-nav__link:focus-visible {
-  border-bottom-color: rgba(248, 244, 236, 0.7);
+  border-bottom-color: rgba(248, 244, 236, 0.9);
 }
