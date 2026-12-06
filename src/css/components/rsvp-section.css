@@ -1,9 +1,8 @@
 /**
  * RSVP — placeholder text until RSVP tracking (per-guest lookup,
- * still TBD architecture) is built, set as the address on the front of
- * an envelope drawn entirely in CSS: paper body with faint back-flap
- * folds showing through, an oxblood stamp with perforated edges, and a
- * round postmark with wavy cancel lines.
+ * still TBD architecture) is built, set as the address on
+ * the front of an envelope drawn entirely in CSS: plain paper and an
+ * oxblood stamp with perforated edges.
  */
 .rsvp-envelope {
   position: relative;
@@ -14,10 +13,6 @@
   place-items: center;
   padding: var(--space-8) var(--space-7) var(--space-6);
   background-color: #f3ebdc;
-  /* The back flaps showing faintly through the paper */
-  background-image:
-    linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(42, 36, 29, 0.07) 50%, transparent calc(50% + 0.5px)),
-    linear-gradient(to top left, transparent calc(50% - 0.5px), rgba(42, 36, 29, 0.07) 50%, transparent calc(50% + 0.5px));
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--border-radius-md);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 14px 32px rgba(42, 36, 29, 0.14), 0 2px 4px rgba(42, 36, 29, 0.08);
@@ -57,57 +52,12 @@
   transform: rotate(3deg);
 }
 
-.rsvp-envelope__stamp span {
-  display: grid;
-  place-items: center;
+/* A faint printed frame inside the stamp */
+.rsvp-envelope__stamp::after {
+  content: "";
   width: calc(100% - 1.25rem);
   height: calc(100% - 1.25rem);
   border: var(--border-width) solid rgba(248, 244, 236, 0.5);
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: var(--font-size-md);
-  color: var(--color-inverted-fg);
-}
-
-/* Postmark: a double ring with town and date, plus wavy cancel lines
-   running off toward the stamp. */
-.rsvp-envelope__postmark {
-  position: absolute;
-  top: var(--space-6);
-  right: 6.5rem;
-  display: flex;
-  align-items: center;
-  color: rgba(42, 36, 29, 0.38);
-  transform: rotate(-8deg);
-  pointer-events: none;
-}
-
-.rsvp-envelope__postmark-ring {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 4.25rem;
-  height: 4.25rem;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  outline: 1px solid currentColor;
-  outline-offset: 2px;
-  font-family: var(--font-label);
-  font-size: 0.55rem;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-.rsvp-envelope__cancel {
-  width: 4.5rem;
-  height: 1.75rem;
-  margin-left: 0.25rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
 }
 
 @media (max-width: 34rem) {
@@ -122,14 +72,5 @@
     right: var(--space-4);
     width: 63px;
     height: 81px;
-  }
-
-  .rsvp-envelope__postmark {
-    top: var(--space-5);
-    right: 5.25rem;
-  }
-
-  .rsvp-envelope__cancel {
-    display: none;
   }
 }
